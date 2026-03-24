@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id      Int    @id @default(autoincrement())
+  nivel   Int
+  senha   String @db.VarChar(255)
+  usuario String @db.VarChar(255)
+  email   String @db.VarChar
+
+  @@map("usuario")
+}
+
+model Porte {
+  id                                   Int              @id @default(autoincrement())
+  porte                                String           @db.VarChar(100)
+  cadastro_animal                      CadastroAnimal[]
+  tipo_animal_tipo_animal_porteToporte TipoAnimal[]     @relation("tipo_animal_porteToporte")
+
+  @@map("porte")
+}
+
+model TipoAnimal {
+  id                                                       Int              @id @default(autoincrement())
+  animal                                                   String           @db.VarChar(255)
+  porte                                                    Int
+  cadastro_animal_cadastro_animal_tipo_animalTotipo_animal CadastroAnimal[] @relation("cadastro_animal_tipo_animalTotipo_animal")
+  porte_tipo_animal_porteToporte                           Porte            @relation("tipo_animal_porteToporte", fields: [porte], references: [id], onUpdate: NoAction)
+
+  @@map("tipo_animal")
+}
+
+model CadastroAnimal {
+  id                                                   Int        @id @default(autoincrement())
+  nome                                                 String     @db.VarChar(255)
+  raca                                                 String     @db.VarChar(255)
+  idade                                                Int
+  disponivel                                           Int
+  biografia                                            String?
+  cidade                                               String     @db.VarChar(255)
+  estado                                               String     @db.VarChar(255)
+  tipo_animal                                          Int
+  porte_animal                                         Int
+  adotante                                             Adotante[]
+  porte                                                Porte      @relation(fields: [porte_animal], references: [id], onUpdate: NoAction)
+  tipo_animal_cadastro_animal_tipo_animalTotipo_animal TipoAnimal @relation("cadastro_animal_tipo_animalTotipo_animal", fields: [tipo_animal], references: [id], onUpdate: NoAction)
+  imagem                                               Imagem[]
+
+  @@map("cadastro_animal")
+}
+
+model Imagem {
+  id              Int            @id @default(autoincrement())
+  animal_id       Int
+  imagem          String         @db.VarChar(500)
+  cadastro_animal CadastroAnimal @relation(fields: [animal_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("imagem")
+}
+
+model Adotante {
+  id              Int            @id @default(autoincrement())
+  nome            String         @db.VarChar(255)
+  endereco        String         @db.VarChar(255)
+  animal_id       Int
+  data_adocao     DateTime       @db.Date
+  cadastro_animal CadastroAnimal @relation(fields: [animal_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("adotante")
+}
+
+model NiveisAcesso {
+  id     Int      @id @default(autoincrement())
+  nivel  String   @db.VarChar(100)
+  rotina Rotina[]
+
+  @@map("niveis_acesso")
+}
+
+model Rotina {
+  id            Int          @id @default(autoincrement())
+  rotina        String       @db.VarChar(255)
+  nivel_acesso  Int
+  ativo         Int
+  niveis_acesso NiveisAcesso @relation(fields: [nivel_acesso], references: [id], onUpdate: NoAction)
+
+  @@map("rotina")
+}
+
+model Ong {
+  id                  Int    @id @default(autoincrement())
+  nome_ong            String @db.VarChar(255)
+  cidade              String @db.VarChar(255)
+  estado              String @db.VarChar(255)
+  telefone            String @db.VarChar(255)
+  facebook            String @db.VarChar(255)
+  instagram           String @db.VarChar(255)
+  caminho_imagem_logo String @db.VarChar(255)
+  email               String @db.VarChar(255)
+
+  @@map("ong")
+}
+
+model EFMigrationsHistory {
+  MigrationId    String @id(map: "PK___EFMigrationsHistory") @db.VarChar(150)
+  ProductVersion String @db.VarChar(32)
+
+  @@map("__EFMigrationsHistory")
+}
