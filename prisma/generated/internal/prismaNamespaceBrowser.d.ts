@@ -12,19 +12,34 @@ export declare const NullTypes: {
  *
  * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
  */
-export declare const DbNull: any;
+export declare const DbNull: {
+    "__#private@#private": any;
+    _getNamespace(): string;
+    _getName(): string;
+    toString(): string;
+};
 /**
  * Helper for filtering JSON entries that have JSON `null` values (not empty on the db)
  *
  * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
  */
-export declare const JsonNull: any;
+export declare const JsonNull: {
+    "__#private@#private": any;
+    _getNamespace(): string;
+    _getName(): string;
+    toString(): string;
+};
 /**
  * Helper for filtering JSON entries that are `Prisma.DbNull` or `Prisma.JsonNull`
  *
  * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
  */
-export declare const AnyNull: any;
+export declare const AnyNull: {
+    "__#private@#private": any;
+    _getNamespace(): string;
+    _getName(): string;
+    toString(): string;
+};
 export declare const ModelName: {
     readonly Usuario: "Usuario";
     readonly Porte: "Porte";
