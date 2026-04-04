@@ -1,0 +1,10 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Delete Animal Test",
+			"type": "shell",
+			"command": "vitest"
+		}
+	]
+}

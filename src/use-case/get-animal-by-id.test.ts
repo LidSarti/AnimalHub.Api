@@ -17,7 +17,17 @@ describe('Encontrar animal pelo ID', () => {
     { nome: 'Tintin' },
     { nome: 'Fred' }
   ])('Deve encontrar o animal $nome pelo ID', async ({ nome }) => {
-    const criarCadastroAnimal = await cadastroAnimalRepository.create(nome)
+    const criarCadastroAnimal = await cadastroAnimalRepository.create({
+      nome,
+      raca: 'SRD',
+      idade: 10,
+      disponivel: 1,
+      biografia: null,
+      cidade: 'Limeira',
+      estado: 'SP',
+      tipo_animal: 1,
+      porte_animal: 1,
+    })
     
     const { cadastroAnimal } = await sut.execute({
       id: criarCadastroAnimal.id
