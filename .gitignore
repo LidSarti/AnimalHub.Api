@@ -4,6 +4,7 @@ node_modules/
 
 src/generated/prisma
 generated/prisma
+prisma/generated
 dist/
 *.d.ts
 *.js
