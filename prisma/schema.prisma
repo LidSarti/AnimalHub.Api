@@ -52,8 +52,18 @@ model CadastroAnimal {
   porte                                                Porte      @relation(fields: [porte_animal], references: [id], onUpdate: NoAction)
   tipo_animal_cadastro_animal_tipo_animalTotipo_animal TipoAnimal @relation("cadastro_animal_tipo_animalTotipo_animal", fields: [tipo_animal], references: [id], onUpdate: NoAction)
   imagem                                               Imagem[]
+  status_id                                            Int? @default(3)
+  status                                               Status? @relation("StatusToAnimal", fields: [status_id], references: [id])
 
   @@map("cadastro_animal")
+}
+
+model Status {
+  id              Int              @id @default(autoincrement())
+  descricao       String           @db.VarChar(255)
+  Animais         CadastroAnimal[] @relation("StatusToAnimal")
+
+  @@map("status")
 }
 
 model Imagem {

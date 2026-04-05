@@ -9,7 +9,6 @@ export async function getAnimalById(request: FastifyRequest, reply: FastifyReply
     })
     
     const { id } = getAnimalByIdBodySchema.parse(request.params)
-    console.log(request.params)
 
     try {
         const getAnimalByIdUseCase = makeGetAnimalById()
