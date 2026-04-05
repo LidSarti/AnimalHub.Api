@@ -29,4 +29,6 @@ export interface cadastroAnimalRepository {
     deleteById(id: number): Promise<void>
     updateById(id: number, data: UpdateAnimalData): Promise<CadastroAnimal>
     create(data: CreateAnimalData): Promise<CadastroAnimal>
+    findMany(tipoAnimal: number, porteAnimal: number, raca: string, estado: string, cidade: string, idade: number, status: number, pagina: number) : Promise<any>
+    findFiltros() : Promise<{ racas: string[], estados: string[], cidades: string[], status: { id: number, descricao: string }[], porteAnimal: { id: number, porte: string }[] }>
 }
