@@ -1,4 +1,4 @@
-import type { CadastroAnimal } from "../../../prisma/generated/browser"
+
 import { prisma } from "../../lib/prisma"
 import type { cadastroAnimalRepository, CreateAnimalData, UpdateAnimalData } from "../cadastro-animal-repository"
 
